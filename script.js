@@ -85,6 +85,7 @@ const LETTER_PARAGRAPHS = [
 
 
 // STATE MANAGEMENT
+const ONLINE_LETTER_URL = 'https://shofoshofo.netlify.app/letters/';
 let currentState = 'START';
 let currentQuizStage = 0;
 
@@ -93,6 +94,7 @@ const screens = {
     'START': document.getElementById('screen-start'),
     'QUIZ': document.getElementById('screen-quiz'),
     'CHOICE': document.getElementById('screen-choice'),
+    'ONLINE_LETTER': document.getElementById('screen-online-letter'),
     'MESSAGE': document.getElementById('screen-message'),
     'MAGIC': document.getElementById('screen-magic'),
     'CLOSING': document.getElementById('screen-closing'),
@@ -374,6 +376,12 @@ document.getElementById('btn-quiz-back').addEventListener('click', () => {
 document.getElementById('btn-choice-back').addEventListener('click', () => setScreen('START'));
 document.getElementById('btn-go-message').addEventListener('click', () => setScreen('MESSAGE'));
 document.getElementById('btn-go-magic').addEventListener('click', () => setScreen('MAGIC'));
+document.getElementById('btn-go-online-letter').addEventListener('click', () => {
+    const frame = document.getElementById('online-letter-frame');
+    if (!frame.hasAttribute('src')) frame.src = ONLINE_LETTER_URL;
+    setScreen('ONLINE_LETTER');
+});
+document.getElementById('btn-online-letter-back').addEventListener('click', () => setScreen('CHOICE'));
 document.getElementById('btn-msg-back').addEventListener('click', () => setScreen('CHOICE'));
 document.getElementById('btn-magic-back').addEventListener('click', () => setScreen('CHOICE'));
 document.getElementById('btn-go-closing').addEventListener('click', () => setScreen('CLOSING'));

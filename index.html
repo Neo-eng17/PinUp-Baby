@@ -88,7 +88,7 @@
                 I’ve built this little castle in my heart, and it fascinates me every time. 
                 Would you wander through a few curiosities with me?
             </p>
-            <button id="btn-begin" class="group relative inline-flex items-center gap-2 px-8 py-4 bg-[#921631] text-white rounded-full font-medium overflow-hidden transition-all hover:bg-[#4d0000] shadow-lg active:scale-95">
+            <button id="btn-begin" type="button" class="group relative inline-flex items-center gap-2 px-8 py-4 bg-[#921631] text-white rounded-full font-medium overflow-hidden transition-all hover:bg-[#4d0000] shadow-lg active:scale-95">
                 <span>Begin our story</span>
                 <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>
             </button>
@@ -121,7 +121,7 @@
         </section>
 
         <!-- CHOICE SCREEN -->
-        <section id="screen-choice" class="transition-container hidden-screen flex-col items-center text-center px-6 w-full max-w-4xl">
+        <section id="screen-choice" class="transition-container hidden-screen flex-col items-center text-center px-6 w-full max-w-6xl">
             <div class="flex justify-center mb-8">
                 <button id="btn-choice-back" class="flex items-center gap-2 text-[#921631] hover:text-[#4d0000] transition-colors group">
                     <svg class="w-4 h-4 group-hover:rotate-[-45deg] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
@@ -129,7 +129,7 @@
                 </button>
             </div>
             <h2 class="font-serif text-4xl md:text-5xl mb-12 italic h2-custom">Choose a path to my heart...</h2>
-            <div class="grid md:grid-cols-2 gap-8 w-full">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
                 <button id="btn-go-message" class="group relative flex flex-col items-center p-10 bg-white/60 backdrop-blur-md rounded-[2.5rem] border border-white shadow-xl hover:shadow-2xl transition-all hover:-translate-y-2 overflow-hidden">
                     <div class="w-16 h-16 bg-rose-50 rounded-full flex items-center justify-center mb-6 text-[#921631] group-hover:scale-110 transition-transform">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
@@ -146,6 +146,40 @@
                     <h3 class="font-serif text-2xl mb-2 h3-custom">The Magic ✨</h3>
                     <p class="text-[#4d0000]/60 font-light">Reasons why you are the one.</p>
                 </button>
+                <button id="btn-go-online-letter" type="button" class="group relative flex flex-col items-center p-10 bg-white/60 backdrop-blur-md rounded-[2.5rem] border border-white shadow-xl hover:shadow-2xl transition-all hover:-translate-y-2 overflow-hidden">
+                    <div class="w-16 h-16 bg-rose-50 rounded-full flex items-center justify-center mb-6 text-[#921631] group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <path d="M22 6l-10 7L2 6"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl mb-2 h3-custom">A Letter for You 💌</h3>
+                    <p class="text-[#4d0000]/60 font-light">A little surprise, written just for you.</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- ONLINE LETTER SCREEN -->
+        <section id="screen-online-letter" class="transition-container hidden-screen flex-col items-center w-full max-w-5xl px-6 pb-12">
+            <button id="btn-online-letter-back" type="button" class="self-start flex items-center gap-2 text-[#921631] hover:text-[#4d0000] mb-8 transition-colors group">
+                <svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M15 19l-7-7 7-7"/></svg>
+                <span class="text-sm font-medium uppercase tracking-widest">Back to choices</span>
+            </button>
+            <div class="w-full rounded-[2rem] bg-white/85 backdrop-blur-sm p-4 md:p-6 shadow-2xl border border-white">
+                <h2 class="font-cursive text-4xl md:text-5xl mb-4 text-center h1-custom">A Letter for You...</h2>
+                <p class="text-center text-[#4d0000]/70 mb-6">Take your time and enjoy every word. 💌</p>
+                <iframe
+                    id="online-letter-frame"
+                    title="A letter for you"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    class="block w-full rounded-2xl border-0 bg-white"
+                    style="height: min(78vh, 900px); min-height: 420px;"
+                ></iframe>
+                <p class="text-center text-sm text-[#4d0000]/60 mt-4">
+                    If the letter does not appear here,
+                    <a href="https://shofoshofo.netlify.app/letters/" target="_blank" rel="noopener noreferrer" class="text-[#921631] underline underline-offset-2 hover:text-[#4d0000]">open it in a new tab</a>.
+                </p>
             </div>
         </section>
 
